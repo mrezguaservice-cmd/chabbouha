@@ -1,0 +1,374 @@
+/* Base & Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Lora', serif;
+  background: #ffe6f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Hearts background container */
+#hearts-container {
+  position: fixed; /* fixed so it covers whole screen */
+  width: 100%;
+  height: 100%;
+  top:0;
+  left:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Cards */
+.cards-container {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  z-index: 1;
+}
+.card {
+  width: 200px;
+  height: 150px;
+  background: #d63384;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1.3rem;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.card:hover { transform: scale(1.05); }
+
+/* Modal */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 2; 
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%; 
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 60px 50px;
+  width: 85%;
+  max-width: 700px;
+
+  /* Paper look */
+  background: 
+    linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0.95)),
+    url("https://www.transparenttextures.com/patterns/aged-paper.png");
+
+  background-blend-mode: lighten;
+  border-radius: 8px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+
+  font-family: 'Lora', serif;
+  font-size: 1.2rem;
+  line-height: 1.9;
+  color: #5a2a2a;
+
+  position: relative;
+}
+
+/* Paragraph style */
+.letter-paragraph {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  margin-bottom: 20px;
+}
+
+.letter-paragraph.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Signature */
+.signature {
+  margin-top: 40px;
+  text-align: right;
+  font-style: italic;
+  font-size: 1.4rem;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.signature.show {
+  opacity: 1;
+}
+
+/* Typewriter text on lines */
+.typewriter {
+  display: block;
+  border-right: 2px solid #4b2c2c;
+  white-space: pre-wrap;
+  overflow: hidden;
+  font-size: 1.1rem;
+}
+
+
+
+/* Close button */
+#close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+
+/* Heart CSS */
+.heart {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #ff4da6;
+  transform: rotate(-45deg);
+  animation: floatUp linear forwards;
+}
+.heart::before, .heart::after {
+  content:"";
+  position:absolute;
+  width: 15px;
+  height: 15px;
+  background:#ff4da6;
+  border-radius:50%;
+}
+.heart::before { top:-7.5px; left:0; }
+.heart::after { left:7.5px; top:0; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(-45deg); opacity:1; }
+  100% { transform: translateY(-400px) rotate(-45deg); opacity:0; }
+}
+
+/* Responsive */
+@media(max-width:900px){ .cards-container{flex-direction:column;align-items:center;} }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+/* Buttons */
+.btn {
+  padding: 10px 20px;
+  margin: 10px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Common modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+  position: relative;
+  margin: 5% auto;
+  padding: 0;
+  width: 80%;
+  max-width: 700px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: black;
+}
+
+/* Slideshow */
+.slide-container {
+  position: relative;
+  width: 100%;
+  max-height: 70vh; /* limit height */
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000; /* black background for better contrast */
+}
+
+.slides {
+  display: none;
+  width: 100%;
+  height: auto;
+  max-height: 70vh; /* keeps images within modal */
+  object-fit: contain; /* scale without cropping */
+}
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  padding: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+  background: rgba(0,0,0,0.5);
+  transform: translateY(-50%);
+}
+
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* Video */
+.video-container {
+  width: 100%;
+  max-height: 70vh; /* limit video height */
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.video-container video {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+/* Top Section */
+.top-section {
+  text-align: center;
+  margin-top: 40px;
+  z-index: 2;
+  position: relative;
+}
+
+#mainTitle {
+  font-family: 'Lora', serif;
+  font-size: 42px;
+  color: #ff4d6d;
+  transition: all 0.6s ease;
+}
+
+/* Button */
+.theme-btn {
+  margin-top: 15px;
+  padding: 10px 25px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  background: #ff4d6d;
+  color: white;
+  transition: all 0.4s ease;
+}
+
+.theme-btn:hover {
+  transform: scale(1.05);
+}
+
+/* DARK MODE */
+body.dark-mode {
+  background: #0d0d0d;
+  color: #ccc;
+  transition: background 0.8s ease;
+}
+
+body.dark-mode #mainTitle {
+  color: #888;
+}
+
+body.dark-mode .card {
+  background: #1a1a1a;
+  color: #ccc;
+  box-shadow: 0 0 15px rgba(255,255,255,0.05);
+}
+
+body.dark-mode .theme-btn {
+  background: #333;
+  color: #fff;
+}
+
+
+
+
+@keyframes fall {
+  0% { transform: translateY(-20px); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0.5; }
+}
+
+/* Dark mode adjustments */
+body.dark-mode {
+  background: #0d0d0d;
+  color: #ccc;
+  transition: background 0.8s ease, color 0.8s ease;
+}
+
+body.dark-mode .card {
+  background: #1a1a1a;
+  color: #ccc;
+  box-shadow: 0 0 15px rgba(255,255,255,0.05);
+}
+
+body.dark-mode #mainTitle {
+  color: #888;
+}
+
+body.dark-mode .theme-btn {
+  background: #333;
+  color: #fff;
+}
+
+/* Hide hearts in dark mode */
+body.dark-mode #hearts-container {
+  display: none;
+}
